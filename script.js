@@ -44,36 +44,45 @@ function initNavigation() {
 
     if (!navbar) return;
 
+    // Scroll effect
+    let lastScroll = 0;
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 40) {
+        const currentScroll = window.scrollY;
+
+        if (currentScroll > 50) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
+
+        lastScroll = currentScroll;
     });
 
     if (navToggle && navLinks) {
         navToggle.addEventListener('click', (e) => {
             e.stopPropagation();
             const isOpen = navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active', isOpen);
             navToggle.classList.toggle('open', isOpen);
-            document.body.classList.toggle('nav-open', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
         });
 
-        navLinks.querySelectorAll('a').forEach(link => {
+        navLinks.querySelectorAll('.nav-link, a').forEach(link => {
             link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
+                navToggle.classList.remove('active');
                 navToggle.classList.remove('open');
-                document.body.classList.remove('nav-open');
+                navLinks.classList.remove('active');
+                document.body.style.overflow = '';
             });
         });
 
         // Close mobile drawer when clicking outside
         document.addEventListener('click', (e) => {
             if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !navToggle.contains(e.target)) {
-                navLinks.classList.remove('active');
+                navToggle.classList.remove('active');
                 navToggle.classList.remove('open');
-                document.body.classList.remove('nav-open');
+                navLinks.classList.remove('active');
+                document.body.style.overflow = '';
             }
         });
     }
@@ -88,12 +97,14 @@ function initNavigation() {
             const sectionId = section.getAttribute('id');
 
             if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                document.querySelectorAll('.nav-link').forEach(link => {
-                    link.classList.remove('active-link');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active-link');
-                    }
-                });
+                if (navLinks) {
+                    navLinks.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active-link');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active-link');
+                        }
+                    });
+                }
             }
         });
     });
@@ -146,7 +157,6 @@ function initCounters() {
                     const counter = setInterval(() => {
                         frame++;
                         const progress = frame / totalFrames;
-                        // easeOutQuad
                         const currentVal = Math.round(target * (progress * (2 - progress)));
 
                         el.textContent = currentVal;
@@ -186,7 +196,6 @@ function initHeroScrollAnimation() {
         const heroHeight = heroSection.offsetHeight || 750;
         const progress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
 
-        // Smoothly interpolate 3D rotation from tilted isometric to flat high-def
         const rotX = 10 - (progress * 10);
         const rotY = -12 + (progress * 12);
         const rotZ = 3 - (progress * 3);
@@ -200,83 +209,118 @@ function initHeroScrollAnimation() {
 /*  5. APPLE-STYLE STICKY SCROLL SHOWCASE      */
 /* ═══════════════════════════════════════════ */
 function initScrollShowcase() {
-    const container = document.querySelector('.scroll-showcase-container');
-    if (!container) return;
+    const containers = document.querySelectorAll('.scroll-showcase-container');
+    if (containers.length === 0) return;
 
-    const textBlocks = container.querySelectorAll('.feature-text-block');
-    const mockScreens = container.querySelectorAll('.mock-screen');
-    const menuItems = container.querySelectorAll('.menu-item');
-    const urlBar = document.getElementById('browser-url');
-    const progressBar = document.getElementById('scroll-progress-bar');
-    const domain = container.dataset.domain || 'groundreality.world';
+    containers.forEach(container => {
+        const textBlocks = container.querySelectorAll('.feature-text-block');
+        const menuItems = container.querySelectorAll('.menu-item');
+        const mockScreens = container.querySelectorAll('.mock-screen');
+        const urlBar = container.querySelector('#browser-url') || container.querySelector('.browser-url');
+        const progressBar = container.querySelector('#scroll-progress-bar') || container.querySelector('.scroll-progress-bar');
+        const defaultDomain = container.dataset.domain || 'groundreality.world';
 
-    if (textBlocks.length === 0) return;
+        if (textBlocks.length === 0) return;
 
-    // Click on sidebar menu item to scroll to that feature
-    menuItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const feature = item.dataset.menu;
-            const targetBlock = container.querySelector(`.feature-text-block[data-feature="${feature}"]`);
-            if (targetBlock) {
-                targetBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        });
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const feature = entry.target.dataset.feature;
-                if (!feature) return;
-
-                // 1. Highlight text block
-                textBlocks.forEach(b => b.classList.remove('active'));
-                entry.target.classList.add('active');
-
-                // 2. Update Browser URL
-                if (urlBar) {
-                    urlBar.textContent = `${domain}/${feature}`;
+        // Click on sidebar menu item to scroll to that feature
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const feature = item.dataset.menu;
+                const targetBlock = container.querySelector(`.feature-text-block[data-feature="${feature}"]`);
+                if (targetBlock) {
+                    targetBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
-
-                // 3. Highlight sidebar menu item
-                menuItems.forEach(item => {
-                    if (item.dataset.menu === feature) {
-                        item.classList.add('active');
-                    } else {
-                        item.classList.remove('active');
-                    }
-                });
-
-                // 4. Switch Screen
-                mockScreens.forEach(s => {
-                    if (s.id === `screen-${feature}`) {
-                        s.classList.add('active');
-                    } else {
-                        s.classList.remove('active');
-                    }
-                });
-            }
+            });
         });
-        threshold: window.innerWidth <= 768 ? 0.2 : 0.35,
-        rootMargin: window.innerWidth <= 768 ? "-5% 0px -15% 0px" : "0px"
-    });
 
-    textBlocks.forEach(b => observer.observe(b));
+        let observer = null;
 
-    // Progress bar fill calculation
-    window.addEventListener('scroll', () => {
-        if (window.innerWidth <= 1024 || !progressBar) return;
+        function setupObserver() {
+            if (observer) observer.disconnect();
 
-        const rect = container.getBoundingClientRect();
-        const totalHeight = container.offsetHeight - window.innerHeight;
-        const scrolled = -rect.top;
+            const isMobile = window.innerWidth <= 1024;
+            const marginString = isMobile ? '-40% 0px -20% 0px' : '-25% 0px -25% 0px';
 
-        if (scrolled > 0 && totalHeight > 0) {
-            const pct = Math.min((scrolled / totalHeight) * 100, 100);
-            progressBar.style.height = `${pct}%`;
-        } else if (scrolled <= 0) {
-            progressBar.style.height = '0%';
+            const observerOptions = {
+                root: null,
+                rootMargin: marginString,
+                threshold: 0.15
+            };
+
+            observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const feature = entry.target.dataset.feature;
+                        if (!feature) return;
+
+                        // 1. Highlight active text block inside this container
+                        textBlocks.forEach(block => block.classList.remove('active'));
+                        entry.target.classList.add('active');
+
+                        // 2. Update address bar URL text for this container
+                        if (urlBar) {
+                            urlBar.textContent = `${defaultDomain}/${feature}`;
+                        }
+
+                        // 3. Highlight active menu item in this container's sidebar
+                        menuItems.forEach(item => {
+                            if (item.dataset.menu === feature) {
+                                item.classList.add('active');
+                            } else {
+                                item.classList.remove('active');
+                            }
+                        });
+
+                        // 4. Switch mock viewport screen inside this container
+                        mockScreens.forEach(screen => {
+                            if (screen.id === `screen-${feature}`) {
+                                screen.classList.add('active');
+                            } else {
+                                screen.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            textBlocks.forEach(block => observer.observe(block));
         }
+
+        setupObserver();
+
+        function updateScrollProgress() {
+            if (window.innerWidth <= 1024 || !container || !progressBar) {
+                if (progressBar) progressBar.style.height = '0%';
+                return;
+            }
+
+            const rect = container.getBoundingClientRect();
+            const containerHeight = container.offsetHeight;
+            const viewportHeight = window.innerHeight;
+
+            const scrolled = -rect.top;
+            const totalHeight = containerHeight - viewportHeight;
+
+            let percentage = 0;
+            if (scrolled > 0 && totalHeight > 0) {
+                percentage = Math.min((scrolled / totalHeight) * 100, 100);
+            } else if (scrolled >= totalHeight) {
+                percentage = 100;
+            }
+
+            progressBar.style.height = `${percentage}%`;
+        }
+
+        window.addEventListener('scroll', updateScrollProgress);
+        
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                setupObserver();
+                updateScrollProgress();
+            }, 150);
+        });
     });
 }
 
