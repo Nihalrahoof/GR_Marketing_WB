@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In & Portal Access — GroundReality</title>
+    <meta name="description"
+        content="GroundReality is a secure, high-performance spatial physics environment. Log in to your organization workspace.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .login-hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg);
+            overflow: hidden;
+            padding: 120px var(--space-md) var(--space-xl) var(--space-md);
+        }
+
+        .login-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl) var(--space-xl);
+            width: 100%;
+            max-width: 460px;
+            box-shadow: var(--shadow-xl), var(--shadow-glass);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 5;
+            backdrop-filter: blur(16px);
+            transition: all 0.35s var(--ease-out);
+        }
+
+        .login-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-emerald);
+        }
+
+        .lock-icon-wrapper {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: var(--accent-emerald-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-lg);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.1); }
+            50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.3); }
+        }
+
+        .login-card h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .login-card p {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-xl);
+        }
+
+        .login-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Nav -->
+    <nav class="navbar" style="position: absolute;">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/logo.svg" alt="GroundReality Logo" class="logo-icon-svg">
+                <span class="logo-text">Ground<span class="logo-accent">Reality</span></span>
+            </a>
+            <div>
+                <a href="index.html" class="btn btn-outline btn-sm">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-radial-glow"></div>
+
+        <div class="login-card" data-animate="fade-up">
+            <div class="lock-icon-wrapper">
+                <i data-lucide="shield-check" style="width: 28px; height: 28px;"></i>
+            </div>
+            
+            <h2>Enterprise Workspace Sign In</h2>
+            <p>Access your dedicated GPU cloud raycaster nodes, saved simulation workspaces, and team projects.</p>
+
+            <form class="login-form" onsubmit="event.preventDefault(); alert('Demo environment active. Please request a trial account from the homepage.');">
+                <div class="form-group">
+                    <label for="userEmail">Organization Email</label>
+                    <input type="email" id="userEmail" class="form-input" placeholder="name@firm.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="userPass">Password</label>
+                    <input type="password" id="userPass" class="form-input" placeholder="••••••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-emerald" style="width: 100%; margin-top: 8px;">
+                    <span>Sign In to Cloud OS</span>
+                    <i data-lucide="log-in"></i>
+                </button>
+            </form>
+
+            <div style="margin-top: 24px; font-size: 13px; color: var(--text-tertiary);">
+                Need access for your firm? <a href="index.html#contact" style="color: var(--accent-emerald-dark); font-weight: 600;">Request an Enterprise Pilot</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

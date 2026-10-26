@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Architecture & Engines — GroundReality Platform</title>
+    <meta name="description"
+        content="Deep technical specifications, governing physics equations, and validation data for GroundReality's urban microclimate and spatial intelligence engines.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+
+<body>
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- NAVIGATION                                  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/logo.svg" alt="GroundReality Logo" class="logo-icon-svg">
+                <span class="logo-text">Ground<span class="logo-accent">Reality</span></span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#engines" class="nav-link">Physics Engines</a>
+                <a href="index.html#workbench" class="nav-link">Workbench</a>
+                <a href="products.html" class="nav-link active-link">Documentation</a>
+                <a href="index.html#pricing" class="nav-link">Pricing</a>
+                <a href="login.html" class="nav-link nav-link-login">Sign In</a>
+                <a href="index.html#contact" class="nav-link-cta">Request Pilot</a>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HEADER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section" style="padding-top: 150px; padding-bottom: 50px; background: var(--bg-alt); border-bottom: 1px solid var(--border);">
+        <div class="container text-center">
+            <div class="section-badge" data-animate="fade-up">Scientific Architecture & Standards</div>
+            <h1 class="section-title" data-animate="fade-up" data-delay="100">
+                Governing Equations &<br><span class="accent-text">Simulation Specifications.</span>
+            </h1>
+            <p class="section-subtitle" style="margin: 0 auto 28px; max-width: 780px;" data-animate="fade-up" data-delay="200">
+                GroundReality combines GPU ray-tracing, computational fluid dynamics, and spatial network theory into a deterministic cloud framework validated against international building science standards.
+            </p>
+            <div style="display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;" data-animate="fade-up" data-delay="300">
+                <a href="#utci-spec" class="btn btn-emerald btn-sm">UTCI & Tregenza MRT</a>
+                <a href="#wind-spec" class="btn btn-outline btn-sm">Lawson Wind CFD</a>
+                <a href="#solar-spec" class="btn btn-outline btn-sm">3D Solar & Perez Sky</a>
+                <a href="#syntax-spec" class="btn btn-outline btn-sm">DepthmapX VGA</a>
+                <a href="#formats-spec" class="btn btn-outline btn-sm">Data Interoperability</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SPEC 01: UTCI & TREGENZA DOME               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section" id="utci-spec">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <div class="section-badge">Specification 01</div>
+                    <h2 style="font-size: 32px; margin-bottom: 16px;">Outdoor Thermal Comfort (UTCI) & SolarCal MRT</h2>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 18px;">
+                        The Universal Thermal Climate Index (UTCI) is calculated using the 6th-order polynomial developed by the International Society of Biometeorology (ISB). GroundReality achieves bit-exact equivalence with Ladybug Tools.
+                    </p>
+                    
+                    <div style="background: #09090b; color: #34d399; padding: 18px; border-radius: var(--radius-lg); font-family: var(--font-mono); font-size: 13px; margin-bottom: 20px; border: 1px solid #27272a;">
+                        UTCI = f(T_air, T_mrt, v_10m, RH)<br>
+                        T_mrt = [ (T_sky^4 · SVF + T_ground^4 · (1 - SVF) + S_str / (ε · σ) ) ]^(1/4) - 273.15
+                    </div>
+
+                    <ul class="feat-specs" style="margin-bottom: 24px;">
+                        <li><i data-lucide="check-circle-2"></i> <strong>145-Patch Tregenza Dome:</strong> Diffuse sky radiation mapped across 145 solid angular patches with ray occlusions.</li>
+                        <li><i data-lucide="check-circle-2"></i> <strong>Stereo Building Prisms:</strong> Automatic height extrusions from GlobalBuildingAtlas LoD1.</li>
+                        <li><i data-lucide="check-circle-2"></i> <strong>Diurnal Solver:</strong> Resolves 24-hour heat stress cycles in &lt; 8 seconds.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="browser-mockup">
+                        <div class="browser-topbar">
+                            <div class="browser-dots"><span></span><span></span><span></span></div>
+                            <span style="font-family: var(--font-mono); font-size: 11px; color: #94a3b8;">UTCI Heatmap & Tregenza Projection</span>
+                        </div>
+                        <img src="assets/gr_solar_utci.jpg" alt="Thermal Comfort View" style="width: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SPEC 02: LAWSON WIND CFD                    -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section" id="wind-spec" style="background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <div class="browser-mockup">
+                        <div class="browser-topbar">
+                            <div class="browser-dots"><span></span><span></span><span></span></div>
+                            <span style="font-family: var(--font-mono); font-size: 11px; color: #94a3b8;">3D Aerodynamic Streamlines & Lawson Comfort</span>
+                        </div>
+                        <img src="assets/gr_wind_cfd.jpg" alt="Wind CFD View" style="width: 100%;">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-badge">Specification 02</div>
+                    <h2 style="font-size: 32px; margin-bottom: 16px;">Aerodynamic Microclimate & Lawson Criteria</h2>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 18px;">
+                        GroundReality runs a high-performance 3D Reynolds-Averaged Navier-Stokes (RANS) solver directly on containerized cloud nodes, automatically categorizing ground-level pedestrian comfort using the Lawson LDDC standard.
+                    </p>
+
+                    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 20px;">
+                        <h4 style="font-size: 14px; margin-bottom: 10px; color: var(--text-primary);">Lawson Comfort Thresholds:</h4>
+                        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-secondary);">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span><strong style="color: #06b6d4;">C1 Sitting:</strong> Outdoor cafés & resting</span>
+                                <span class="mono">v &lt; 4 m/s (95% of time)</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span><strong style="color: #10b981;">C2 Standing:</strong> Window shopping & waiting</span>
+                                <span class="mono">v &lt; 6 m/s (95% of time)</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span><strong style="color: #f59e0b;">C3 Strolling:</strong> Leisurely pedestrian paths</span>
+                                <span class="mono">v &lt; 8 m/s (95% of time)</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span><strong style="color: #ef4444;">Uncomfortable:</strong> High-risk gusts</span>
+                                <span class="mono">v &gt; 10 m/s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="feat-specs">
+                        <li><i data-lucide="check-circle-2"></i> 16-Compass-Point automated wind rose batching</li>
+                        <li><i data-lucide="check-circle-2"></i> Boundary layer atmospheric profiles with roughness lengths</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SPEC 03: FILE FORMATS & ECOSYSTEM           -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section" id="formats-spec">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <div class="section-badge">Data Interoperability</div>
+                <h2 class="section-title">Seamless Integration with<br><span class="accent-text">Every GIS & BIM Standard.</span></h2>
+                <p class="section-subtitle">
+                    Never get locked into a proprietary silo. GroundReality exports and synchronizes natively with the tools you already rely on.
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                <div class="module-card">
+                    <div class="module-icon-wrap"><i data-lucide="file-box"></i></div>
+                    <h4 class="module-name" style="margin-top: 12px;">.groundreality</h4>
+                    <p class="module-desc">Native portable archive containing geometry, mesh, EPW weather station, and cached GPU simulation results.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon-wrap"><i data-lucide="database"></i></div>
+                    <h4 class="module-name" style="margin-top: 12px;">GeoTIFF & GPKG</h4>
+                    <p class="module-desc">Full 32-bit floating point microclimate raster layers for seamless QGIS and ArcGIS Pro analysis.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon-wrap"><i data-lucide="layers"></i></div>
+                    <h4 class="module-name" style="margin-top: 12px;">Rhino & Grasshopper</h4>
+                    <p class="module-desc">Two-way sync with Ladybug Tools. Import `.3dm` or `.obj` and stream solved mesh vertices back into Rhino.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon-wrap"><i data-lucide="file-text"></i></div>
+                    <h4 class="module-name" style="margin-top: 12px;">Vertex AI PDF / Word</h4>
+                    <p class="module-desc">Instant automated sustainability and climate compliance reports ready for municipal submissions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CALL TO ACTION BANNER                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section" style="background: var(--bg-dark); color: #ffffff; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 38px; color: #ffffff; margin-bottom: 16px;">Ready to Benchmark GroundReality?</h2>
+            <p style="color: #94a3b8; font-size: 17px; max-width: 600px; margin: 0 auto 32px;">
+                Provision a dedicated trial sandbox with pre-loaded GlobalBuildingAtlas 3D heights for your city today.
+            </p>
+            <div style="display: inline-flex; gap: 16px;">
+                <a href="index.html#contact" class="btn btn-emerald btn-lg">
+                    <span>Request Enterprise Pilot</span>
+                    <i data-lucide="arrow-right"></i>
+                </a>
+                <a href="index.html#workbench" class="btn btn-outline btn-lg" style="color: #ffffff; border-color: #334155; background: transparent;">
+                    <span>Explore Interactive Workbench</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <div>© 2026 GroundReality Technologies Inc. All rights reserved.</div>
+                <div style="display: flex; gap: 20px;">
+                    <a href="index.html">Home</a>
+                    <a href="index.html#pricing">Pricing</a>
+                    <a href="login.html">Sign In</a>
+                    <a href="index.html#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

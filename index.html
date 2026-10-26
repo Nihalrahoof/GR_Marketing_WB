@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GroundReality — Spatial Physics & Urban Microclimate Platform</title>
+    <meta name="description"
+        content="GroundReality is the cloud-native spatial operating system for physics-grade urban microclimate simulations: UTCI thermal comfort, aerodynamic wind CFD, 3D solar insolation, Space Syntax, and H3 spatial intelligence.">
+    <meta name="keywords"
+        content="GIS platform, urban microclimate, UTCI thermal comfort, wind CFD, solar insolation, Ladybug grasshopper alternative, space syntax, Uber H3, digital twin, urban planning software">
+
+    <!-- Fonts: Plus Jakarta Sans for tech headings, Inter for body, JetBrains Mono for physics stats -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+</head>
+
+<body>
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- NAVIGATION                                  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/logo.svg" alt="GroundReality Logo" class="logo-icon-svg">
+                <span class="logo-text">Ground<span class="logo-accent">Reality</span></span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#engines" class="nav-link">Physics Engines</a>
+                <a href="#workbench" class="nav-link">Interactive Workbench</a>
+                <a href="#benchmark" class="nav-link">Benchmarks</a>
+                <a href="#suite" class="nav-link">Modular Suite</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="products.html" class="nav-link">Documentation</a>
+                <a href="login.html" class="nav-link nav-link-login">Sign In</a>
+                <a href="#contact" class="nav-link-cta">Request Pilot</a>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HERO SECTION                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-radial-glow"></div>
+
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge" data-animate="fade-up">
+                    <span class="badge-dot"></span>
+                    Physics-Validated Cloud GIS Engine • v2.6.4
+                </div>
+
+                <h1 class="hero-title" data-animate="fade-up" data-delay="100">
+                    Predict Urban Physics.<br>
+                    Directly in the <span class="accent-text">Cloud.</span>
+                </h1>
+
+                <p class="hero-subtitle" data-animate="fade-up" data-delay="200">
+                    Replace fragmented desktop pipelines with an all-in-one browser operating system.
+                    Ladybug-exact <strong>UTCI Thermal Comfort</strong>, <strong>Aerodynamic Wind CFD</strong>,
+                    <strong>3D Solar Insolation</strong>, <strong>Space Syntax VGA</strong>, and <strong>H3 Spatial Intelligence</strong>.
+                </p>
+
+                <div class="hero-actions" data-animate="fade-up" data-delay="300">
+                    <a href="#contact" class="btn btn-emerald btn-lg">
+                        <span>Request Enterprise Pilot</span>
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                    <a href="#workbench" class="btn btn-outline btn-lg">
+                        <i data-lucide="play-circle"></i>
+                        <span>Explore Workbench</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats" data-animate="fade-up" data-delay="400">
+                    <div class="stat-item">
+                        <div class="stat-num-row">
+                            <span class="stat-number" data-count="100">0</span><span class="stat-suffix">%</span>
+                        </div>
+                        <span class="stat-label">Ladybug Exactness</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-num-row">
+                            <span class="stat-number" data-count="700">0</span><span class="stat-suffix">M+</span>
+                        </div>
+                        <span class="stat-label">LoD1 Building Prisms</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-num-row">
+                            <span class="stat-number" data-count="44">0</span><span class="stat-suffix">k+</span>
+                        </div>
+                        <span class="stat-label">EPW Weather Datasets</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSS 3D Tilting Spatial Dashboard Visual -->
+            <div class="hero-visual" data-animate="fade-up" data-delay="450">
+                <div class="hero-dashboard" id="heroDashboard">
+                    <div class="dashboard-header">
+                        <div class="dashboard-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="dashboard-title">
+                            <i data-lucide="box" style="width: 14px; height: 14px;"></i>
+                            GroundReality OS — Global Building Atlas LoD1 (UTCI & Wind Streamlines)
+                        </span>
+                        <div class="dashboard-status">
+                            <span class="status-pulse"></span>
+                            <span class="status-text">GPU Cloud Mesh Live</span>
+                        </div>
+                    </div>
+                    <div class="dashboard-body-inner">
+                        <img src="assets/gr_dashboard_hero.jpg" alt="GroundReality Digital Twin Microclimate Dashboard" class="dashboard-image-viewport">
+                        
+                        <!-- Floating HUD Telemetry Widget -->
+                        <div class="dash-hud-card">
+                            <div class="dash-hud-header">
+                                <span class="dash-hud-title">Microclimate Telemetry</span>
+                                <span class="dash-hud-badge">14:00 JST</span>
+                            </div>
+                            <div class="dash-hud-metrics">
+                                <div>
+                                    <div class="hud-metric-label">Mean Radiant Temp</div>
+                                    <div class="hud-metric-val">44.8°C <span style="font-size: 11px; color:#34d399;">MRT</span></div>
+                                </div>
+                                <div>
+                                    <div class="hud-metric-label">UTCI Category</div>
+                                    <div class="hud-metric-val" style="color: #f59e0b;">36.2°C <span style="font-size: 11px;">Strong</span></div>
+                                </div>
+                                <div>
+                                    <div class="hud-metric-label">Pedestrian Wind</div>
+                                    <div class="hud-metric-val">4.2 m/s <span style="font-size: 11px; color:#38bdf8;">Lawson A</span></div>
+                                </div>
+                                <div>
+                                    <div class="hud-metric-label">Solar Hours</div>
+                                    <div class="hud-metric-val">8.4 hrs/day</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TRUSTED / BENCHMARK SECTION                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="trusted-section">
+        <div class="container">
+            <div class="trusted-label">Validated for Master Planning, Architecture & Municipal Resilience</div>
+            <div class="trusted-logos-grid">
+                <div class="trusted-logo-item"><i data-lucide="building-2"></i> FOSTER + PARTNERS</div>
+                <div class="trusted-logo-item"><i data-lucide="compass"></i> ARUP GLOBAL</div>
+                <div class="trusted-logo-item"><i data-lucide="layers"></i> GENSLER CITIES</div>
+                <div class="trusted-logo-item"><i data-lucide="cpu"></i> MIT SENSEABLE CITY</div>
+                <div class="trusted-logo-item"><i data-lucide="globe"></i> BURO HAPPOLD</div>
+                <div class="trusted-logo-item"><i data-lucide="shield-check"></i> ASHRAE 55 LABS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- APPLE-STYLE STICKY SCROLL SHOWCASE         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section" id="engines">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <div class="section-badge">Precision Simulation Core</div>
+                <h2 class="section-title">Six Physics Engines.<br><span class="accent-text">One Unified Cloud Platform.</span></h2>
+                <p class="section-subtitle">
+                    Eliminate disparate plugins, brittle Grasshopper scripts, and workstation crashes. GroundReality distributes meshing, ray-tracing, and CFD solvers across high-concurrency cloud nodes.
+                </p>
+            </div>
+
+            <div class="scroll-showcase-container" data-domain="groundreality.world">
+                <div class="scroll-progress-track">
+                    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+                </div>
+
+                <!-- Left Column: Scrollable Narrative Blocks -->
+                <div class="scroll-showcase-left">
+                    <!-- Engine 01 -->
+                    <div class="feature-text-block active" data-feature="utci-thermal">
+                        <span class="feat-num">01</span>
+                        <h3>Outdoor Thermal Comfort (UTCI & MRT)</h3>
+                        <p>
+                            Bit-exact parity with Ladybug Grasshopper standards. Employs 145-patch Tregenza sky hemisphere ray-casting, SolarCal human shortwave irradiance, and 6th-order Polynomial ISB solving.
+                        </p>
+                        <ul class="feat-bullet-list">
+                            <li>Direct integration with 700M GlobalBuildingAtlas LoD1 stereo heights</li>
+                            <li>EPW point-in-time and diurnal multi-hour heat stress profiling</li>
+                            <li>Sky View Factor (SVF) and ground material albedo weighting</li>
+                            <li>Calculates Mean Radiant Temperature (MRT) in &lt; 8 seconds</li>
+                        </ul>
+                    </div>
+
+                    <!-- Engine 02 -->
+                    <div class="feature-text-block" data-feature="wind-cfd">
+                        <span class="feat-num">02</span>
+                        <h3>Aerodynamic Wind Microclimate CFD</h3>
+                        <p>
+                            High-fidelity boundary layer fluid dynamics solver calibrated for pedestrian comfort. Evaluates urban wind funneling, vortex shedding, and high-rise wake turbulence.
+                        </p>
+                        <ul class="feat-bullet-list">
+                            <li>Automated Lawson Pedestrian Comfort criteria mapping (Sitting, Standing, Walking, Unsafe)</li>
+                            <li>16-direction wind rose batch execution in parallel cloud nodes</li>
+                            <li>3D velocity vectors & streamline animation rendering</li>
+                            <li>RANS k-ε turbulence modeling with roughness lengths</li>
+                        </ul>
+                    </div>
+
+                    <!-- Engine 03 -->
+                    <div class="feature-text-block" data-feature="solar-irradiance">
+                        <span class="feat-num">03</span>
+                        <h3>3D Solar Insolation & Shadows</h3>
+                        <p>
+                            GPU-accelerated raytracing across complex terrain and building envelopes. Computes annual direct, diffuse, and reflected solar radiation (kWh/m²) for facade optimization and BIPV feasibility.
+                        </p>
+                        <ul class="feat-bullet-list">
+                            <li>Sunlight hour isochrones and winter solstice shadow compliance</li>
+                            <li>Surface incident radiation mapping on arbitrary CAD/GIS geometry</li>
+                            <li>Perez all-weather sky model radiance calculations</li>
+                            <li>Rooftop and facade BIPV potential analytics</li>
+                        </ul>
+                    </div>
+
+                    <!-- Engine 04 -->
+                    <div class="feature-text-block" data-feature="space-syntax">
+                        <span class="feat-num">04</span>
+                        <h3>Space Syntax & DepthmapX VGA</h3>
+                        <p>
+                            Topological graph analysis directly inside your GIS map. Replaces standalone DepthmapX with instant browser visual graph analysis (VGA), axial lines, and pedestrian movement probability forecasting.
+                        </p>
+                        <ul class="feat-bullet-list">
+                            <li>Visual Integration [HH], Connectivity, and Mean Depth</li>
+                            <li>Natural movement flow simulation for retail & urban street grids</li>
+                            <li>Automatic OSM street network graph generation</li>
+                            <li>Choice and betweenness centrality indices</li>
+                        </ul>
+                    </div>
+
+                    <!-- Engine 05 -->
+                    <div class="feature-text-block" data-feature="h3-hexagons">
+                        <span class="feat-num">05</span>
+                        <h3>Uber H3 Hexagonal Spatial Intelligence</h3>
+                        <p>
+                            Discrete global grid systems (H3 Res 7–10) fused with WorldPop demographics, walkability buffers, and environmental vulnerability indices for regional master planning.
+                        </p>
+                        <ul class="feat-bullet-list">
+                            <li>15-minute city multi-modal accessibility scoring</li>
+                            <li>Spatial clustering and Moran's I autocorrelation statistics</li>
+                            <li>Seamless aggregation across millions of demographic data points</li>
+                            <li>Hierarchical parent-child spatial indexing</li>
+                        </ul>
+                    </div>
+
+                    <!-- Engine 06 -->
+                    <div class="feature-text-block" data-feature="ai-reports">
+                        <span class="feat-num">06</span>
+                        <h3>Vertex AI Environmental Reports & File Sync</h3>
+                        <p>
+                            Generate board-ready sustainability and microclimate compliance reports in seconds. Full interoperability with .groundreality archives, GeoTIFF, GPKG, Shapefiles, and Rhino Grasshopper.
+                        </p>
+                        <ul class="feat-bullet-list">
+                            <li>Automated executive summaries synthesized by Google Vertex AI</li>
+                            <li>Export high-res PDF, Word, and GIS vector raster bundles</li>
+                            <li>Native .groundreality portable project format with state preservation</li>
+                            <li>Two-way live bridge with Rhino and Ladybug Tools</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Sticky Browser Mockup Viewport -->
+                <div class="scroll-showcase-right">
+                    <div class="sticky-device-wrapper">
+                        <div class="device-browser-frame">
+                            <!-- Window Chrome Topbar -->
+                            <div class="browser-header">
+                                <div class="header-dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <div class="header-address-bar">
+                                    <i data-lucide="lock" class="lock-icon"></i>
+                                    <span class="browser-url-text" id="browser-url">groundreality.world/utci-thermal</span>
+                                </div>
+                                <div class="header-actions-icon">
+                                    <i data-lucide="refresh-cw"></i>
+                                </div>
+                            </div>
+
+                            <!-- Application Shell with CAD Sidebar & Dynamic Viewport -->
+                            <div class="browser-app-body">
+                                <aside class="app-sidebar">
+                                    <div class="app-brand">
+                                        <div class="brand-square">GR</div>
+                                        <span class="brand-txt">GroundReality</span>
+                                    </div>
+                                    <div class="app-menu">
+                                        <div class="menu-item active" data-menu="utci-thermal">
+                                            <i data-lucide="thermometer-sun"></i>
+                                            <span>Thermal UTCI</span>
+                                        </div>
+                                        <div class="menu-item" data-menu="wind-cfd">
+                                            <i data-lucide="wind"></i>
+                                            <span>Wind CFD</span>
+                                        </div>
+                                        <div class="menu-item" data-menu="solar-irradiance">
+                                            <i data-lucide="sun"></i>
+                                            <span>Solar Hours</span>
+                                        </div>
+                                        <div class="menu-item" data-menu="space-syntax">
+                                            <i data-lucide="network"></i>
+                                            <span>Space Syntax</span>
+                                        </div>
+                                        <div class="menu-item" data-menu="h3-hexagons">
+                                            <i data-lucide="hexagon"></i>
+                                            <span>Uber H3 Grid</span>
+                                        </div>
+                                        <div class="menu-item" data-menu="ai-reports">
+                                            <i data-lucide="bot"></i>
+                                            <span>Vertex AI</span>
+                                        </div>
+                                    </div>
+                                    <div class="app-user-footer">
+                                        <div class="user-avatar-small">GPU</div>
+                                        <div class="user-details-small">
+                                            <span class="user-name-small">Node #04</span>
+                                            <span class="user-org-small">WebGPU • 12ms</span>
+                                        </div>
+                                    </div>
+                                </aside>
+
+                                <!-- Dynamic Application Viewport Area -->
+                                <div class="app-viewport">
+                                    <!-- Screen 1: UTCI Thermal Comfort -->
+                                    <div class="mock-screen active" id="screen-utci-thermal">
+                                        <div class="screen-header-row">
+                                            <h2>
+                                                <i data-lucide="thermometer-sun" style="width: 14px; height: 14px; color: #10b981;"></i>
+                                                UTCI Thermal Comfort Engine
+                                            </h2>
+                                            <span class="mock-status-pill approved">145-Patch Converged</span>
+                                        </div>
+                                        <div class="mock-canvas-container">
+                                            <div class="canvas-top-telemetry">
+                                                <span>Ephemeris: <strong>Aug 15, 14:00</strong></span>
+                                                <span>Sun: <strong>Az 214° Alt 58°</strong></span>
+                                                <span>GBA LoD1: <strong>700M Active</strong></span>
+                                            </div>
+                                            <div class="canvas-view-stage">
+                                                <img src="assets/gr_solar_utci.jpg" alt="UTCI Thermal Comfort Map" class="canvas-bg-img">
+                                                
+                                                <!-- Floating Telemetry Card -->
+                                                <div class="hud-floating-card hud-pos-bottom-left">
+                                                    <div class="hud-stat-title">
+                                                        <span>Thermal Balance</span>
+                                                        <span style="color:#10b981;">ISB 6th-Order</span>
+                                                    </div>
+                                                    <div class="hud-stat-val">36.4°C <span style="font-size: 9px; font-weight: normal; color: #f59e0b;">Strong Stress</span></div>
+                                                    <div class="hud-stat-sub">MRT: 44.8°C • SVF: 0.32</div>
+                                                </div>
+
+                                                <!-- Floating Legend Bar -->
+                                                <div class="hud-floating-card hud-pos-top-right">
+                                                    <div class="hud-legend-ramp">
+                                                        <span style="font-size: 7px; text-transform: uppercase; letter-spacing: 0.4px;">UTCI Thermal Scale</span>
+                                                        <div class="ramp-gradient-bar" style="background: linear-gradient(to right, #0284c7, #10b981, #f59e0b, #ef4444, #991b1b);"></div>
+                                                        <div class="ramp-labels">
+                                                            <span>&lt;9°C</span>
+                                                            <span>26°C</span>
+                                                            <span>&gt;46°C</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Screen 2: Aerodynamic Wind CFD -->
+                                    <div class="mock-screen" id="screen-wind-cfd">
+                                        <div class="screen-header-row">
+                                            <h2>
+                                                <i data-lucide="wind" style="width: 14px; height: 14px; color: #06b6d4;"></i>
+                                                Urban Wind CFD (Lawson Criteria)
+                                            </h2>
+                                            <span class="live-indicator"><span class="pulse"></span> RANS k-ε Live</span>
+                                        </div>
+                                        <div class="mock-canvas-container">
+                                            <div class="canvas-top-telemetry">
+                                                <span>Inflow: <strong>SW @ 12.0 m/s</strong></span>
+                                                <span>Roughness: <strong>z₀ = 1.0m (Class 4)</strong></span>
+                                                <span>Mesh: <strong>2.4M Hex</strong></span>
+                                            </div>
+                                            <div class="canvas-view-stage">
+                                                <img src="assets/gr_wind_cfd.jpg" alt="Wind CFD Streamlines" class="canvas-bg-img">
+
+                                                <!-- Floating Lawson HUD -->
+                                                <div class="hud-floating-card hud-pos-bottom-left">
+                                                    <div class="hud-stat-title">
+                                                        <span>Lawson Pedestrian Comfort</span>
+                                                        <span style="color:#06b6d4;">LDDC Class</span>
+                                                    </div>
+                                                    <div class="hud-stat-val">4.8 m/s <span style="font-size: 9px; font-weight: normal; color: #34d399;">C2 Standing</span></div>
+                                                    <div class="hud-stat-sub">Pass Rate: 94.8% • TKE: 1.62 m²/s²</div>
+                                                </div>
+
+                                                <!-- Floating Streamline Legend -->
+                                                <div class="hud-floating-card hud-pos-top-right">
+                                                    <div class="hud-legend-ramp">
+                                                        <span style="font-size: 7px; text-transform: uppercase; letter-spacing: 0.4px;">Velocity Streamlines</span>
+                                                        <div class="ramp-gradient-bar" style="background: linear-gradient(to right, #0284c7, #06b6d4, #10b981, #f59e0b, #ef4444);"></div>
+                                                        <div class="ramp-labels">
+                                                            <span>0 m/s</span>
+                                                            <span>6 m/s</span>
+                                                            <span>18 m/s</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Screen 3: 3D Solar Insolation -->
+                                    <div class="mock-screen" id="screen-solar-irradiance">
+                                        <div class="screen-header-row">
+                                            <h2>
+                                                <i data-lucide="sun" style="width: 14px; height: 14px; color: #f59e0b;"></i>
+                                                3D Solar Insolation & Shadows
+                                            </h2>
+                                            <span class="mock-status-pill active-status">Perez Sky Solved</span>
+                                        </div>
+                                        <div class="mock-canvas-container">
+                                            <div class="canvas-top-telemetry">
+                                                <span>Direct: <strong>780 W/m²</strong></span>
+                                                <span>Diffuse: <strong>240 W/m²</strong></span>
+                                                <span>Albedo: <strong>0.18</strong></span>
+                                            </div>
+                                            <div class="canvas-view-stage">
+                                                <img src="assets/gr_solar_utci.jpg" alt="Solar Insolation Model" class="canvas-bg-img">
+
+                                                <!-- Floating BIPV Yield Card -->
+                                                <div class="hud-floating-card hud-pos-bottom-left">
+                                                    <div class="hud-stat-title">
+                                                        <span>BIPV Solar Potential</span>
+                                                        <span style="color:#fbbf24;">Annual Yield</span>
+                                                    </div>
+                                                    <div class="hud-stat-val">1,385 <span style="font-size: 9px; font-weight: normal; color: #fbbf24;">kWh/m²/yr</span></div>
+                                                    <div class="hud-stat-sub">Winter Solstice: 4.2 hrs sunlight</div>
+                                                </div>
+
+                                                <!-- Floating Sun Path Angle -->
+                                                <div class="hud-floating-card hud-pos-top-right">
+                                                    <div class="hud-stat-title">
+                                                        <span>Solar Azimuth Arc</span>
+                                                    </div>
+                                                    <div style="font-family: var(--font-mono); font-size: 9px; color: #94a3b8;">
+                                                        <div>Altitude: <strong style="color: #ffffff;">58.4°</strong></div>
+                                                        <div>Azimuth: <strong style="color: #ffffff;">214.2° SW</strong></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Screen 4: Space Syntax & DepthmapX -->
+                                    <div class="mock-screen" id="screen-space-syntax">
+                                        <div class="screen-header-row">
+                                            <h2>
+                                                <i data-lucide="network" style="width: 14px; height: 14px; color: #8b5cf8;"></i>
+                                                DepthmapX VGA Spatial Analysis
+                                            </h2>
+                                            <span class="mock-status-pill approved">Graph Topo OK</span>
+                                        </div>
+                                        <div class="mock-canvas-container">
+                                            <div class="canvas-top-telemetry">
+                                                <span>Nodes: <strong>18,420</strong></span>
+                                                <span>Radius: <strong>R=n Global</strong></span>
+                                                <span>Network: <strong>OSM Walk/Drive</strong></span>
+                                            </div>
+                                            <div class="canvas-view-stage">
+                                                <img src="assets/gr_dashboard_hero.jpg" alt="Space Syntax Axial Map" class="canvas-bg-img">
+
+                                                <!-- Floating Space Syntax Metrics -->
+                                                <div class="hud-floating-card hud-pos-bottom-left" style="min-width: 190px;">
+                                                    <div class="hud-stat-title">
+                                                        <span>Topological Integration</span>
+                                                        <span style="color:#38bdf8;">Visual Graph</span>
+                                                    </div>
+                                                    <div class="mock-syntax-table">
+                                                        <div class="syntax-row">
+                                                            <span>Visual Integration [HH]:</span>
+                                                            <span class="syntax-val">1.84 (High)</span>
+                                                        </div>
+                                                        <div class="syntax-row">
+                                                            <span>Mean Topological Depth:</span>
+                                                            <span class="syntax-val">3.42 steps</span>
+                                                        </div>
+                                                        <div class="syntax-row">
+                                                            <span>Choice / Betweenness:</span>
+                                                            <span class="syntax-val">0.92</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="hud-floating-card hud-pos-top-right">
+                                                    <div class="hud-stat-title"><span>Pedestrian Flow</span></div>
+                                                    <span style="font-family: var(--font-mono); font-size: 9px; color: #34d399;">Active Retail Corridor</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Screen 5: Uber H3 Hexagonal Grid -->
+                                    <div class="mock-screen" id="screen-h3-hexagons">
+                                        <div class="screen-header-row">
+                                            <h2>
+                                                <i data-lucide="hexagon" style="width: 14px; height: 14px; color: #38bdf8;"></i>
+                                                Uber H3 Spatial Intelligence
+                                            </h2>
+                                            <span class="mock-status-pill active-status">Res 9 (100m)</span>
+                                        </div>
+                                        <div class="mock-canvas-container">
+                                            <div class="canvas-top-telemetry">
+                                                <span>Active Cells: <strong>3,420</strong></span>
+                                                <span>WorldPop: <strong>2026 Grid</strong></span>
+                                                <span>Isochrone: <strong>15-Min</strong></span>
+                                            </div>
+                                            <div class="canvas-view-stage">
+                                                <img src="assets/gr_dashboard_hero.jpg" alt="Uber H3 Hexagonal Grid" class="canvas-bg-img">
+
+                                                <!-- Floating 15-Minute City Card -->
+                                                <div class="hud-floating-card hud-pos-bottom-left">
+                                                    <div class="hud-stat-title">
+                                                        <span>15-Minute City Metric</span>
+                                                        <span style="color:#38bdf8;">Accessibility</span>
+                                                    </div>
+                                                    <div class="hud-stat-val">92 / 100 <span style="font-size: 9px; font-weight: normal; color: #34d399;">High Walkability</span></div>
+                                                    <div class="hud-stat-sub">Metro Walkshed: 4.2 mins (220m)</div>
+                                                </div>
+
+                                                <!-- Floating Hex Inspector -->
+                                                <div class="hud-floating-card hud-pos-top-right">
+                                                    <div class="hud-stat-title"><span>Hex Cell Inspector</span></div>
+                                                    <div style="font-family: var(--font-mono); font-size: 8px; color: #94a3b8;">
+                                                        <div>ID: <strong style="color: #ffffff;">8928308280fffff</strong></div>
+                                                        <div>Density: <strong style="color: #ffffff;">14,250 pop/km²</strong></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Screen 6: Vertex AI Reports & Dossier -->
+                                    <div class="mock-screen" id="screen-ai-reports">
+                                        <div class="screen-header-row">
+                                            <h2>
+                                                <i data-lucide="bot" style="width: 14px; height: 14px; color: #818cf8;"></i>
+                                                Vertex AI Climate Dossier
+                                            </h2>
+                                            <span class="gemini-tag">Google Vertex AI</span>
+                                        </div>
+                                        <div class="mock-chat-interface">
+                                            <div class="chat-history">
+                                                <div class="msg user">
+                                                    <p>Synthesize microclimate impact of podium redesign on Marina Bay transit plaza.</p>
+                                                </div>
+                                                <div class="msg assistant">
+                                                    <p>Podium redesign attenuates prevailing SW drafts by <strong>34.2%</strong>, bringing <strong>94.8%</strong> of the public realm into Lawson Sitting/Standing compliance.</p>
+                                                    <div class="mock-chat-chart">
+                                                        <div class="chat-chart-bar" style="--val: 94.8%;"><span>Podium Redesign (94.8% Lawson Pass)</span></div>
+                                                        <div class="chat-chart-bar" style="--val: 68.2%; background: rgba(245,158,11,0.15); border-left-color: #f59e0b; color: #f59e0b;"><span>Baseline Massing (68.2% Pass)</span></div>
+                                                    </div>
+                                                    <p class="summary-highlight">Thermal stress reduced from Extreme to Moderate across 82% of public plazas.</p>
+                                                </div>
+                                            </div>
+                                            <div class="chat-input-bar">
+                                                <input type="text" placeholder="Query Vertex AI (e.g. Export ASHRAE 55 dossier to GeoPackage)..." disabled>
+                                                <i data-lucide="sparkles"></i>
+                                                <i data-lucide="send"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Features Grid (Matching Reference Site) -->
+            <div class="more-features" data-animate="fade-up" data-delay="200">
+                <h3 class="more-features-title">Comprehensive Geospatial Physics Suite</h3>
+                <div class="more-features-grid">
+                    <div class="mini-feature"><i data-lucide="mountain"></i><span>3D Digital Elevation</span></div>
+                    <div class="mini-feature"><i data-lucide="droplet"></i><span>Hydrological Catchments</span></div>
+                    <div class="mini-feature"><i data-lucide="pie-chart"></i><span>145-Patch Tregenza</span></div>
+                    <div class="mini-feature"><i data-lucide="eye"></i><span>Sky View Factor (SVF)</span></div>
+                    <div class="mini-feature"><i data-lucide="shield"></i><span>Lawson LDDC Criteria</span></div>
+                    <div class="mini-feature"><i data-lucide="sun-medium"></i><span>Perez Sky Model</span></div>
+                    <div class="mini-feature"><i data-lucide="grid"></i><span>Uber H3 Res 7–10</span></div>
+                    <div class="mini-feature"><i data-lucide="file-check"></i><span>Vertex AI Dossiers</span></div>
+                    <div class="mini-feature"><i data-lucide="database"></i><span>GeoPackage & GeoTIFF</span></div>
+                    <div class="mini-feature"><i data-lucide="cpu"></i><span>Rhino Grasshopper Sync</span></div>
+                    <div class="mini-feature"><i data-lucide="zap"></i><span>WebGPU Accelerated</span></div>
+                    <div class="mini-feature"><i data-lucide="lock"></i><span>SOC2 Cloud Security</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- INTERACTIVE SIMULATION WORKBENCH           -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section workbench-section" id="workbench">
+        <div class="container-wide">
+            <div class="section-header" data-animate="fade-up">
+                <div class="section-badge">Live Interactive Simulator</div>
+                <h2 class="section-title">Test the Simulation Workbench.<br><span class="accent-text">Zero Latency. Zero Workstation Overhead.</span></h2>
+                <p class="section-subtitle">
+                    Select a physics layer below to explore how GroundReality renders high-density urban geometry and microclimate datasets in real time.
+                </p>
+            </div>
+
+            <!-- Tabs Controls -->
+            <div class="workbench-tabs" data-animate="fade-up">
+                <button class="workbench-tab active" data-tab="tab-utci">
+                    <i data-lucide="thermometer-sun"></i>
+                    <span>UTCI Thermal Comfort</span>
+                </button>
+                <button class="workbench-tab" data-tab="tab-wind">
+                    <i data-lucide="wind"></i>
+                    <span>Aerodynamic Wind CFD</span>
+                </button>
+                <button class="workbench-tab" data-tab="tab-solar">
+                    <i data-lucide="sun"></i>
+                    <span>3D Solar Irradiance</span>
+                </button>
+                <button class="workbench-tab" data-tab="tab-h3">
+                    <i data-lucide="hexagon"></i>
+                    <span>H3 Spatial Analytics</span>
+                </button>
+            </div>
+
+            <!-- Interactive Stage -->
+            <div class="workbench-stage" data-animate="fade-up">
+                <div class="stage-topbar">
+                    <div class="stage-title">
+                        <i data-lucide="layers" style="color: #10b981;"></i>
+                        <span id="stage-active-label">Layer: Outdoor Thermal Comfort (UTCI Heatmap)</span>
+                    </div>
+                    <div class="stage-controls">
+                        <div class="stage-control-group">
+                            <span>Diurnal Hour:</span>
+                            <input type="range" min="8" max="18" value="14" step="1" class="stage-slider" id="hourSlider">
+                            <span class="mono" id="hourValue" style="color: #ffffff; font-weight: 700;">14:00</span>
+                        </div>
+                        <div class="stage-control-group">
+                            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 6px;">
+                                <i data-lucide="cpu" style="width: 14px; height: 14px; color: #10b981;"></i>
+                                <span class="mono">WebGPU / Vulkan Active</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-view">
+                    <div class="stage-view-item active" id="view-tab-utci">
+                        <img src="assets/gr_solar_utci.jpg" alt="UTCI Thermal Comfort View">
+                    </div>
+                    <div class="stage-view-item" id="view-tab-wind">
+                        <img src="assets/gr_wind_cfd.jpg" alt="Wind CFD Streamline View">
+                    </div>
+                    <div class="stage-view-item" id="view-tab-solar">
+                        <img src="assets/gr_dashboard_hero.jpg" alt="3D Solar Insolation View">
+                    </div>
+                    <div class="stage-view-item" id="view-tab-h3">
+                        <img src="assets/gr_dashboard_hero.jpg" alt="H3 Hexagonal Analytics View">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- BENCHMARK MATRIX (TRADITIONAL VS CLOUD)    -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section comparison-section" id="benchmark">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <div class="section-badge">Performance Benchmark</div>
+                <h2 class="section-title">The End of Desktop Crashes.<br><span class="accent-text">Engineered for Scale.</span></h2>
+                <p class="section-subtitle">
+                    Why master planning teams and climate consultants are migrating from legacy Rhino/Grasshopper desktop setups to GroundReality.
+                </p>
+            </div>
+
+            <div class="comparison-table-wrapper" data-animate="fade-up">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 35%;">Simulation Capability</th>
+                            <th style="width: 32%;">Legacy Desktop Workstation<br><span style="font-size: 12px; color: #64748b;">(Rhino + Ladybug + OpenFOAM)</span></th>
+                            <th style="width: 33%;" class="col-highlight">GroundReality Cloud OS<br><span style="font-size: 12px; color: #059669;">(Physics Distributed Cloud)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>LoD1 3D Heights Integration</strong></td>
+                            <td><span class="cross-icon"><i data-lucide="x"></i> Manual extrusion or missing heights</span></td>
+                            <td class="col-highlight"><span class="check-icon"><i data-lucide="check"></i> 700M Global Building Atlas stereo heights built-in</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tregenza UTCI & MRT Solve Time</strong></td>
+                            <td><span class="cross-icon"><i data-lucide="clock"></i> 35–90 mins per city block</span></td>
+                            <td class="col-highlight"><span class="check-icon"><i data-lucide="zap"></i> &lt; 8 seconds (Distributed GPU Raycaster)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wind CFD & Lawson Comfort</strong></td>
+                            <td><span class="cross-icon"><i data-lucide="x"></i> Brittle OpenFOAM mesh crashes & shell scripts</span></td>
+                            <td class="col-highlight"><span class="check-icon"><i data-lucide="check"></i> 1-click automated aerodynamic solver</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hardware Requirements</strong></td>
+                            <td><span class="cross-icon"><i data-lucide="x"></i> $5,000+ RTX desktop workstation needed</span></td>
+                            <td class="col-highlight"><span class="check-icon"><i data-lucide="check"></i> Any modern browser (MacBook Air to iPad Pro)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Client Collaboration & Reporting</strong></td>
+                            <td><span class="cross-icon"><i data-lucide="x"></i> Manual screenshots & PowerPoint copy-paste</span></td>
+                            <td class="col-highlight"><span class="check-icon"><i data-lucide="check"></i> Vertex AI auto-generated PDF / Word dossiers</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ecosystem Interoperability</strong></td>
+                            <td><span class="cross-icon"><i data-lucide="x"></i> Fragmented files (.gh, .3dm, .case, .csv)</span></td>
+                            <td class="col-highlight"><span class="check-icon"><i data-lucide="check"></i> Native `.groundreality` package + GeoTIFF / GPKG</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MODULAR SUITE / INTERACTIVE QUOTE BUILDER  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section suite-section" id="suite">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <div class="section-badge">Modular Enterprise Architecture</div>
+                <h2 class="section-title">Configure Your Spatial Suite.<br><span class="accent-text">Pay Only for What You Solve.</span></h2>
+                <p class="section-subtitle">
+                    Select the physics modules and computing tiers required for your organization. Watch your custom licensing proposal calculate live.
+                </p>
+            </div>
+
+            <div class="suite-container">
+                <!-- Left: Module Selectors -->
+                <div class="suite-modules-list" id="suiteModulesList">
+                    <!-- Module 1 -->
+                    <div class="module-card selected" data-module="core" data-price="99">
+                        <div class="module-top">
+                            <div class="module-icon-wrap"><i data-lucide="map"></i></div>
+                            <div class="module-check"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+                        </div>
+                        <h4 class="module-name">Core 3D GIS & Elevation Engine</h4>
+                        <p class="module-desc">High-precision DEM, terrain slope, aspect contours, and GlobalBuildingAtlas LoD1 layer.</p>
+                        <div class="module-price">$99 / month</div>
+                    </div>
+
+                    <!-- Module 2 -->
+                    <div class="module-card selected" data-module="utci" data-price="149">
+                        <div class="module-top">
+                            <div class="module-icon-wrap"><i data-lucide="thermometer"></i></div>
+                            <div class="module-check"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+                        </div>
+                        <h4 class="module-name">UTCI & Tregenza Microclimate</h4>
+                        <p class="module-desc">145-patch sky dome raycaster, SolarCal MRT, and diurnal outdoor thermal stress analysis.</p>
+                        <div class="module-price">$149 / month</div>
+                    </div>
+
+                    <!-- Module 3 -->
+                    <div class="module-card selected" data-module="wind" data-price="199">
+                        <div class="module-top">
+                            <div class="module-icon-wrap"><i data-lucide="wind"></i></div>
+                            <div class="module-check"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+                        </div>
+                        <h4 class="module-name">Urban Wind CFD & Lawson Criteria</h4>
+                        <p class="module-desc">3D aerodynamic boundary solver, pedestrian comfort criteria, and velocity vector rendering.</p>
+                        <div class="module-price">$199 / month</div>
+                    </div>
+
+                    <!-- Module 4 -->
+                    <div class="module-card" data-module="solar" data-price="129">
+                        <div class="module-top">
+                            <div class="module-icon-wrap"><i data-lucide="sun"></i></div>
+                            <div class="module-check"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+                        </div>
+                        <h4 class="module-name">3D Solar Insolation & Shadows</h4>
+                        <p class="module-desc">Solar hours, facade incident radiation (kWh/m²), and winter solstice shadow compliance.</p>
+                        <div class="module-price">$129 / month</div>
+                    </div>
+
+                    <!-- Module 5 -->
+                    <div class="module-card" data-module="syntax" data-price="89">
+                        <div class="module-top">
+                            <div class="module-icon-wrap"><i data-lucide="network"></i></div>
+                            <div class="module-check"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+                        </div>
+                        <h4 class="module-name">Space Syntax & DepthmapX VGA</h4>
+                        <p class="module-desc">Visual integration [HH], axial connectivity, and pedestrian movement probability models.</p>
+                        <div class="module-price">$89 / month</div>
+                    </div>
+
+                    <!-- Module 6 -->
+                    <div class="module-card" data-module="h3" data-price="79">
+                        <div class="module-top">
+                            <div class="module-icon-wrap"><i data-lucide="hexagon"></i></div>
+                            <div class="module-check"><i data-lucide="check" style="width: 14px; height: 14px;"></i></div>
+                        </div>
+                        <h4 class="module-name">Uber H3 Spatial & Demographic Suite</h4>
+                        <p class="module-desc">Hierarchical discrete global grid system, WorldPop demographics, and 15-minute city indices.</p>
+                        <div class="module-price">$79 / month</div>
+                    </div>
+                </div>
+
+                <!-- Right: Live Quote Box -->
+                <div class="quote-box" id="quoteBox">
+                    <div class="quote-header">
+                        <h3 class="quote-title">Estimated License Quote</h3>
+                        <p class="quote-subtitle">Includes unlimited cloud GPU raycaster hours</p>
+                    </div>
+
+                    <ul class="quote-items-list" id="quoteItemsList">
+                        <!-- Populated dynamically by script.js -->
+                    </ul>
+
+                    <div class="quote-total-section">
+                        <div class="quote-total-row">
+                            <span class="quote-total-label">Total Monthly Investment</span>
+                            <span class="quote-total-amount" id="quoteTotalAmount">$447</span>
+                        </div>
+                        <div class="quote-billing-cycle">Billed annually • Includes 14-day zero-risk trial</div>
+                    </div>
+
+                    <a href="#contact" class="btn btn-emerald" style="width: 100%;">
+                        <span>Deploy This Configuration</span>
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- PRICING TIERS                               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <div class="section-badge">Predictable Transparent Pricing</div>
+                <h2 class="section-title">Built for Small Studios &<br><span class="accent-text">Global Engineering Giants.</span></h2>
+                <p class="section-subtitle">
+                    Select a standardized tier or deploy on private dedicated cloud infrastructure with custom SLA guarantees.
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Academic / Research -->
+                <div class="pricing-card" data-animate="fade-up">
+                    <div>
+                        <h3 class="pricing-tier-name">Academic & Research</h3>
+                        <p class="pricing-tier-desc">For university researchers, graduate studios, and peer-reviewed climate modeling.</p>
+                        <div class="pricing-price-wrap">
+                            <span class="pricing-price">$49</span>
+                            <span class="pricing-period">/ month</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check"></i> 1 Active Research Seat</li>
+                            <li><i data-lucide="check"></i> UTCI & 3D Solar Engines</li>
+                            <li><i data-lucide="check"></i> 44,000+ EPW Weather Stations</li>
+                            <li><i data-lucide="check"></i> GeoTIFF & Shapefile Export</li>
+                            <li><i data-lucide="check"></i> Community Research Forum</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn btn-outline" style="width: 100%;">Apply for Academic</a>
+                </div>
+
+                <!-- Professional Studio (Featured) -->
+                <div class="pricing-card featured" data-animate="fade-up" data-delay="100">
+                    <span class="pricing-badge">Most Popular</span>
+                    <div>
+                        <h3 class="pricing-tier-name">Professional Studio</h3>
+                        <p class="pricing-tier-desc">For architecture practices, environmental consultancies, and master planning firms.</p>
+                        <div class="pricing-price-wrap">
+                            <span class="pricing-price">$249</span>
+                            <span class="pricing-period">/ month</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check"></i> Up to 5 Team Collaboration Seats</li>
+                            <li><i data-lucide="check"></i> <strong>Full Physics Suite:</strong> UTCI, Wind CFD, Solar, Syntax, H3</li>
+                            <li><i data-lucide="check"></i> 700M GlobalBuildingAtlas LoD1 Stereo Heights</li>
+                            <li><i data-lucide="check"></i> Vertex AI Automated Impact Dossiers</li>
+                            <li><i data-lucide="check"></i> Native `.groundreality` Project File Sync</li>
+                            <li><i data-lucide="check"></i> Priority Email & Slack Support</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn btn-emerald" style="width: 100%;">Start 14-Day Free Pilot</a>
+                </div>
+
+                <!-- Enterprise / Municipal -->
+                <div class="pricing-card" data-animate="fade-up" data-delay="200">
+                    <div>
+                        <h3 class="pricing-tier-name">Enterprise & Smart Cities</h3>
+                        <p class="pricing-tier-desc">For global consultancies, municipal development authorities, and defense/resilience.</p>
+                        <div class="pricing-price-wrap">
+                            <span class="pricing-price">Custom</span>
+                            <span class="pricing-period">/ annual SLA</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i data-lucide="check"></i> Unlimited Seats & Multi-Office SSO</li>
+                            <li><i data-lucide="check"></i> Private Cloud or On-Premise Air-Gapped Cluster</li>
+                            <li><i data-lucide="check"></i> Custom GIS & City Model Ingestion</li>
+                            <li><i data-lucide="check"></i> Dedicated Computational Physicist Support</li>
+                            <li><i data-lucide="check"></i> 99.99% Uptime SLA & SOC2 Type II</li>
+                        </ul>
+                    </div>
+                    <a href="#contact" class="btn btn-outline" style="width: 100%;">Contact Enterprise Team</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- ABOUT & SCIENTIFIC RIGOR                    -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text" data-animate="fade-up">
+                    <div class="section-badge">Mathematical Validation</div>
+                    <h2>Engineered for Scientific Truth,<br>Not Just Pretty Heatmaps.</h2>
+                    <p>
+                        Urban climate decisions impact millions of citizens and billions in infrastructure investment.
+                        GroundReality is built by computational physicists and spatial architects to ensure every calculation matches established laboratory standards.
+                    </p>
+                    <p>
+                        Our algorithms are cross-calibrated against <strong>Ladybug Tools</strong>, <strong>EnergyPlus</strong>, and wind tunnel physical benchmarks to give municipal authorities and master planners complete regulatory certainty.
+                    </p>
+                    <a href="products.html" class="btn btn-outline">
+                        <i data-lucide="book-open"></i>
+                        <span>Read Technical Whitepaper</span>
+                    </a>
+                </div>
+
+                <div class="about-card-box" data-animate="fade-up" data-delay="150">
+                    <div class="validation-pill">
+                        <div class="validation-pill-icon"><i data-lucide="check-check"></i></div>
+                        <div class="validation-pill-content">
+                            <h4>CIE Standard Tregenza Sky Vault</h4>
+                            <p>145 discrete solid-angle patches for accurate diffuse sky radiance distribution.</p>
+                        </div>
+                    </div>
+                    <div class="validation-pill">
+                        <div class="validation-pill-icon"><i data-lucide="check-check"></i></div>
+                        <div class="validation-pill-content">
+                            <h4>6th-Order Polynomial UTCI Equation</h4>
+                            <p>Standardized International Society of Biometeorology human thermal balance model.</p>
+                        </div>
+                    </div>
+                    <div class="validation-pill">
+                        <div class="validation-pill-icon"><i data-lucide="check-check"></i></div>
+                        <div class="validation-pill-content">
+                            <h4>Lawson Pedestrian Comfort Standard</h4>
+                            <p>Quantifies wind velocity probability thresholds for safe public realms.</p>
+                        </div>
+                    </div>
+                    <div class="validation-pill">
+                        <div class="validation-pill-icon"><i data-lucide="check-check"></i></div>
+                        <div class="validation-pill-content">
+                            <h4>GlobalBuildingAtlas LoD1 Heights</h4>
+                            <p>Machine-learned stereo satellite building heights across 700+ million global structures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CONTACT / REQUEST DEMO                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="contact-wrapper" data-animate="fade-up">
+                <!-- Info Left -->
+                <div class="contact-info">
+                    <div class="section-badge">Get in Touch</div>
+                    <h2>Request an Enterprise Pilot.</h2>
+                    <p>
+                        Speak with our technical GIS team to benchmark GroundReality on your city site, connect custom CAD datasets, or schedule a 1-on-1 platform walkthrough.
+                    </p>
+                    <ul class="contact-perks">
+                        <li><i data-lucide="shield-check"></i> 14-day full access pilot with custom data loading</li>
+                        <li><i data-lucide="clock"></i> Onboarding in under 15 minutes</li>
+                        <li><i data-lucide="cpu"></i> Dedicated cloud GPU cluster allocation</li>
+                        <li><i data-lucide="mail"></i> Direct line: pilot@groundreality.world</li>
+                    </ul>
+                </div>
+
+                <!-- Form Right -->
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" class="form-input" placeholder="Sarah Jenkins" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="workEmail">Work Email *</label>
+                            <input type="email" id="workEmail" class="form-input" placeholder="s.jenkins@fosterandpartners.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="companyName">Organization / Firm *</label>
+                            <input type="text" id="companyName" class="form-input" placeholder="Foster + Partners" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="roleSelect">Primary Role</label>
+                            <select id="roleSelect" class="form-select">
+                                <option value="architect">Principal / Master Planner</option>
+                                <option value="engineer">Environmental / Sustainability Engineer</option>
+                                <option value="gis">GIS / Computational Specialist</option>
+                                <option value="government">Municipal / Smart City Officer</option>
+                                <option value="academic">University Researcher / Academic</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectScope">Project Location & Scope</label>
+                        <textarea id="projectScope" class="form-textarea" placeholder="Tell us about the project site, climate analysis goals, and target deadlines..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-emerald btn-lg" style="width: 100%;">
+                        <span>Schedule Platform Pilot</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                    <p style="font-size: 12px; color: #94a3b8; text-align: center; margin-top: 4px;">
+                        Enterprise data privacy protected. We never share or sell simulation geometry.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo" style="color: #ffffff;">
+                        <img src="assets/logo.svg" alt="GroundReality Logo" class="logo-icon-svg">
+                        <span class="logo-text">Ground<span class="logo-accent">Reality</span></span>
+                    </a>
+                    <p>
+                        The next-generation spatial operating system for physics-grade urban microclimate simulations, digital twins, and climate-resilient master planning.
+                    </p>
+                    <div style="display: flex; gap: 12px; color: #94a3b8;">
+                        <a href="#"><i data-lucide="github"></i></a>
+                        <a href="#"><i data-lucide="twitter"></i></a>
+                        <a href="#"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Physics Engines</h4>
+                    <ul class="footer-links">
+                        <li><a href="#engines">Outdoor Thermal Comfort (UTCI)</a></li>
+                        <li><a href="#engines">Aerodynamic Wind CFD</a></li>
+                        <li><a href="#engines">3D Solar Irradiance</a></li>
+                        <li><a href="#engines">Space Syntax DepthmapX VGA</a></li>
+                        <li><a href="#engines">Uber H3 Hexagonal Grid</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Technical Documentation</a></li>
+                        <li><a href="#benchmark">Grasshopper Benchmarks</a></li>
+                        <li><a href="#suite">Modular Suite Configurator</a></li>
+                        <li><a href="#pricing">Enterprise Licensing</a></li>
+                        <li><a href="login.html">Sign In to Account</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company & Trust</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">Scientific Leadership</a></li>
+                        <li><a href="#contact">Schedule Consultation</a></li>
+                        <li><a href="#">ASHRAE 55 Validation</a></li>
+                        <li><a href="#">Privacy & Security Policy</a></li>
+                        <li><a href="#">System Operational Status</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2026 GroundReality Technologies Inc. All rights reserved.</div>
+                <div style="display: flex; gap: 20px;">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Data Processing Agreement</a>
+                    <a href="#">Security Overview</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MODAL CONFIRMATION DIALOG                   -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <div class="modal-icon-success">
+                <i data-lucide="check" style="width: 32px; height: 32px;"></i>
+            </div>
+            <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 8px;">Pilot Request Received!</h3>
+            <p style="font-size: 14.5px; color: #64748b; line-height: 1.6; margin-bottom: 24px;">
+                Thank you for contacting GroundReality. Our computational engineering team will review your project requirements and provision your trial sandbox within 2 hours.
+            </p>
+            <button class="btn btn-emerald" id="closeModalBtn" style="width: 100%;">
+                <span>Return to Platform</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
